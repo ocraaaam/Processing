@@ -1,0 +1,32 @@
+PImage Im, Iq;
+int K;
+
+void setup(){
+  K = 5;
+  Im=loadImage("lena.png");
+  Im.filter(GRAY);
+  size(1025,512);
+  image(Im,0,0);
+  Iq = quantizza(Im,K);
+  image(Iq,512,0);
+}
+
+void draw(){
+}
+
+PImage quantizza(PImage I, int k){
+  PImage R = I.copy();
+  R.loadPixels();
+  int q;
+  
+  
+  for(int i = 0; i<R.pixels.length; i++){
+    q=floor((blue(R.pixels[i])*k)/256);
+    q=int((float(q)/(k-1))*255);
+    R.pixels[i] = color(q);
+  }
+  
+  R.updatePixels();
+  return R;
+}
+  
